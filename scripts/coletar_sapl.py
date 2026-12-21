@@ -88,6 +88,22 @@ def main():
         else:
             snapshot["endpoints"][name] = rows
         print(f"{name}: {len(rows)} registros")
+    # Busca os detalhes dos parlamentares referenciados por matérias e autorias.
+    ids = set()
+    for item in snapshot["endpoints"].get("materias", []):
+        ids.update(x for x in item.get("autores", []) if isinstance(x, int))
+    for item in snapshot["endpoints"].get("autorias", []):
+        autor = item.get("autor")
+        if isinstance(autor, int):
+            ids.add(autor)
+    detalhes = {}
+    for parlamentar_id in sorted(ids):
+        try:
+            detalhes[str(parlamentar_id)] = request_json(urljoin(BASE, f"parlamentares/parlamentar/{parlamentar_id}/"))
+        except Exception as exc:
+            print(f"Aviso: não foi possível obter parlamentar {parlamentar_id}: {exc}")
+    snapshot["endpoints"]["parlamentares_por_id"] = detalhes
+
     snapshot["counts"] = {
         name: len(rows) for name, rows in snapshot["endpoints"].items()
     }
