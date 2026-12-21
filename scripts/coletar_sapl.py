@@ -15,11 +15,11 @@ from urllib.request import Request, urlopen
 
 BASE = "https://sapl.cambe.pr.leg.br/api/"
 ENDPOINTS = {
-    "materias": "materia/materialegislativa/?limit=100",
-    "autorias": "materia/autoria/?limit=100",
-    "sessoes": "sessao/sessaoplenaria/?limit=100",
-    "presencas": "sessao/sessaoplenariapresenca/?limit=100",
-    "parlamentares": "parlamentares/parlamentar/?limit=100",
+    "materias": "materia/materialegislativa/?page_size=100",
+    "autorias": "materia/autoria/?page_size=100",
+    "sessoes": "sessao/sessaoplenaria/?page_size=100",
+    "presencas": "sessao/sessaoplenariapresenca/?page_size=100",
+    "parlamentares": "parlamentares/parlamentar/?page_size=100",
 }
 YEARS = ("2025", "2026", "2027", "2028")
 MAX_PAGES = 200
