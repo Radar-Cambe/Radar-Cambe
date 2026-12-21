@@ -29,3 +29,6 @@
 .matter-table th{text-align:left;background:#edf2ed;color:#17472e;padding:13px}.matter-table td{padding:13px;border-top:1px solid var(--line);vertical-align:top;line-height:1.5;max-width:340px}
 .more-button{margin-top:16px;padding:13px 18px;background:#17472e;color:white;border:0;cursor:pointer;font:700 11px 'DM Sans'}
 @media(max-width:700px){.stats-grid{grid-template-columns:repeat(2,1fr)}.filters{grid-template-columns:1fr 1fr}.salary-panel{align-items:flex-start;flex-direction:column}.parliament-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Compactação da lista legislativa */
+#materias{padding-top:48px;padding-bottom:48px}.matter-table td{max-width:260px}.matter-table td:nth-child(5){max-width:420px}.parliament-card{transition:transform .18s ease,box-shadow .18s ease}.parliament-card:hover{transform:translateY(-3px);box-shadow:0 8px 22px #173f2c12}.person-total{font-weight:700}.stats-grid{grid-template-columns:repeat(4,minmax(0,1fr))}@media(max-width:700px){.stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
