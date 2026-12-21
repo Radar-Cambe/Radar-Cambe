@@ -13,3 +13,19 @@
 @media(max-width:600px){.parliament-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.parliament-info{padding:12px}.parliament-info b{font-size:12px}}
 
 .parliament-card .photo-error{aspect-ratio:4/5;display:flex;align-items:center;justify-content:center;text-align:center;padding:18px;background:#e8eee9;color:#52665b;font-size:11px}.parliament-card .photo-error a{color:#17472e;font-weight:700}
+
+/* Painel de indicadores e matérias */
+.stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:25px 0}
+.stat-card{background:#fff;border:1px solid #dce5dd;padding:20px;display:flex;flex-direction:column;gap:8px}
+.stat-card b{font:800 28px Manrope;color:#17472e}.stat-card span{font-size:11px;color:#68786d}
+.salary-panel{margin-top:22px;padding:22px;background:#fff;display:flex;justify-content:space-between;align-items:center;gap:20px;border-left:3px solid #b72d32}
+.salary-panel b{font:700 15px Manrope}.salary-panel p{font-size:11px;max-width:650px}.salary-panel a,.matter-table a{font-size:11px;font-weight:700;color:#23613d;white-space:nowrap}
+.person-button{border:1px solid var(--line);text-align:left;font:inherit;cursor:pointer;color:inherit;background:white}
+.person-total{font-size:10px;color:#23613d;margin-top:5px}
+.filters{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:12px;margin:25px 0}
+.filters label{display:flex;flex-direction:column;gap:7px;font-size:10px;font-weight:700;color:#52665b}
+.filters input,.filters select{padding:12px;border:1px solid #d7e0dc;background:white;font:12px 'DM Sans';min-width:0}
+.table-wrap{overflow:auto;border:1px solid var(--line)}.matter-table{border-collapse:collapse;width:100%;min-width:850px;font-size:11px}
+.matter-table th{text-align:left;background:#edf2ed;color:#17472e;padding:13px}.matter-table td{padding:13px;border-top:1px solid var(--line);vertical-align:top;line-height:1.5;max-width:340px}
+.more-button{margin-top:16px;padding:13px 18px;background:#17472e;color:white;border:0;cursor:pointer;font:700 11px 'DM Sans'}
+@media(max-width:700px){.stats-grid{grid-template-columns:repeat(2,1fr)}.filters{grid-template-columns:1fr 1fr}.salary-panel{align-items:flex-start;flex-direction:column}.parliament-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
