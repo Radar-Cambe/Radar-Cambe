@@ -1,0 +1,41 @@
+name: Atualizar dados do SAPL
+
+on:
+  schedule:
+    - cron: "0 8 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: atualizar-dados-sapl
+  cancel-in-progress: false
+
+jobs:
+  coletar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Baixar repositório
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Coletar dados públicos do SAPL
+        run: python scripts/coletar_sapl.py
+
+      - name: Publicar snapshot atualizado
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/sapl_snapshot.json
+          if git diff --cached --quiet; then
+            echo "Nenhuma alteração nos dados coletados."
+          else
+            git commit -m "Atualiza snapshot público do SAPL"
+            git push
+          fi
