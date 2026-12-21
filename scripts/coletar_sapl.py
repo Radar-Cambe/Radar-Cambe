@@ -8,6 +8,7 @@ import json
 import os
 import sys
 import time
+from urllib.parse import urlencode
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import urljoin
@@ -16,7 +17,6 @@ from urllib.request import Request, urlopen
 BASE = "https://sapl.cambe.pr.leg.br/api/"
 ENDPOINTS = {
     "materias": "materia/materialegislativa/?page_size=100",
-    "autorias": "materia/autoria/?page_size=100",
     "sessoes": "sessao/sessaoplenaria/?page_size=100",
     "presencas": "sessao/sessaoplenariapresenca/?page_size=100",
     "parlamentares": "parlamentares/parlamentar/?page_size=100",
@@ -88,20 +88,50 @@ def main():
         else:
             snapshot["endpoints"][name] = rows
         print(f"{name}: {len(rows)} registros")
-    # Busca os detalhes dos parlamentares referenciados por matérias e autorias.
-    ids = set()
-    for item in snapshot["endpoints"].get("materias", []):
-        ids.update(x for x in item.get("autores", []) if isinstance(x, int))
-    for item in snapshot["endpoints"].get("autorias", []):
-        autor = item.get("autor")
-        if isinstance(autor, int):
-            ids.add(autor)
+    # Consulta autorias pela chave estrangeira de cada matéria, evitando
+    # a primeira página histórica da listagem geral.
+    materias = snapshot["endpoints"]["materias"]
+    autorias = []
+    seen = set()
+    for index, materia in enumerate(materias, 1):
+        materia_id = materia.get("id")
+        if materia_id is None:
+            continue
+        query = urlencode({"materia": materia_id, "page_size": 100})
+        try:
+            rows = collect("materia/autoria/?" + query)
+        except Exception as exc:
+            print(f"Aviso: falha ao consultar autorias da matéria {materia_id}: {exc}")
+            continue
+        for autoria in rows:
+            if str(autoria.get("materia")) == str(materia_id):
+                key = autoria.get("id")
+                if key not in seen:
+                    seen.add(key)
+                    autorias.append(autoria)
+        if index % 50 == 0:
+            print(f"Autorias verificadas para {index}/{len(materias)} matérias")
+        time.sleep(0.05)
+    snapshot["endpoints"]["autorias"] = autorias
+    print(f"Autorias vinculadas às matérias: {len(autorias)}")
+
+    parlamentares = snapshot["endpoints"].get("parlamentares", [])
+    snapshot["endpoints"]["parlamentares_ativos"] = [
+        p for p in parlamentares if p.get("ativo") is True
+    ]
+    ids = {a.get("autor") for a in autorias if isinstance(a.get("autor"), int)}
     detalhes = {}
     for parlamentar_id in sorted(ids):
-        try:
-            detalhes[str(parlamentar_id)] = request_json(urljoin(BASE, f"parlamentares/parlamentar/{parlamentar_id}/"))
-        except Exception as exc:
-            print(f"Aviso: não foi possível obter parlamentar {parlamentar_id}: {exc}")
+        match = next((p for p in parlamentares if str(p.get("id")) == str(parlamentar_id)), None)
+        if match:
+            detalhes[str(parlamentar_id)] = match
+        else:
+            try:
+                detalhes[str(parlamentar_id)] = request_json(
+                    urljoin(BASE, f"parlamentares/parlamentar/{parlamentar_id}/")
+                )
+            except Exception as exc:
+                print(f"Aviso: não foi possível obter parlamentar {parlamentar_id}: {exc}")
     snapshot["endpoints"]["parlamentares_por_id"] = detalhes
 
     snapshot["counts"] = {
