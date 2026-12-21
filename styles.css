@@ -11,3 +11,5 @@
 .parliament-info small{font-size:11px;color:#23613d;font-weight:700}
 @media(max-width:900px){.parliament-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:600px){.parliament-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.parliament-info{padding:12px}.parliament-info b{font-size:12px}}
+
+.parliament-card .photo-error{aspect-ratio:4/5;display:flex;align-items:center;justify-content:center;text-align:center;padding:18px;background:#e8eee9;color:#52665b;font-size:11px}.parliament-card .photo-error a{color:#17472e;font-weight:700}
