@@ -40,7 +40,9 @@ jobs:
           git add data/sapl_snapshot.json
           if git diff --cached --quiet; then
             echo "Nenhuma alteração nos dados coletados."
-          else
-            git commit -m "Atualiza snapshot público do SAPL"
-            git push
+            exit 0
           fi
+          git commit -m "Atualiza snapshot público do SAPL"
+          # Integra commits feitos enquanto a coleta estava em andamento.
+          git pull --rebase origin main
+          git push
