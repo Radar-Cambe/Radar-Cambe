@@ -53,15 +53,44 @@ def collect(endpoint):
     url = urljoin(BASE, endpoint)
     output = []
     pages = 0
+    expected_total = None
     while url:
         pages += 1
         if pages > MAX_PAGES:
             raise RuntimeError(f"Paginação excedeu {MAX_PAGES} páginas em {endpoint}")
         payload = request_json(url)
-        output.extend(records(payload))
+        page_rows = records(payload)
+        output.extend(page_rows)
+
+        # SAPL recente usa {"pagination": {"next_page": N,
+        # "total_entries": N, ...}, "results": [...]}; versões
+        # anteriores usam o padrão DRF com "next" na raiz.
         next_url = payload.get("next") if isinstance(payload, dict) else None
-        url = urljoin(url, next_url) if next_url else None
+        pagination = payload.get("pagination", {}) if isinstance(payload, dict) else {}
+        if isinstance(pagination, dict):
+            total = pagination.get("total_entries")
+            if total is not None:
+                expected_total = int(total)
+            next_page = pagination.get("next_page")
+        else:
+            next_page = None
+
+        if next_url:
+            url = urljoin(url, next_url)
+        elif next_page:
+            from urllib.parse import urlsplit, urlunsplit, parse_qsl
+            parts = urlsplit(url)
+            query = dict(parse_qsl(parts.query, keep_blank_values=True))
+            query["page"] = str(next_page)
+            url = urlunsplit((parts.scheme, parts.netloc, parts.path, urlencode(query), parts.fragment))
+        else:
+            url = None
         time.sleep(0.15)
+
+    if expected_total is not None and len(output) != expected_total:
+        raise RuntimeError(
+            f"Coleta incompleta em {endpoint}: {len(output)} de {expected_total} registros"
+        )
     return output
 
 
