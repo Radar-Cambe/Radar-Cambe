@@ -27,3 +27,6 @@ A primeira versão contém uma página inicial responsiva, navegação por área
 - Não criar rankings ou avaliações pessoais de agentes públicos.
 
 A busca integrada e os indicadores serão implementados após a coleta e validação das bases oficiais.
+
+## Crédito da fotografia de capa
+Fotografia aérea de Cambé: Gean Henrique Soares, 25/03/2021, via Wikimedia Commons. Licença [Creative Commons Atribuição-CompartilhaIgual 4.0 (CC BY-SA 4.0)](https://creativecommons.org/licenses/by-sa/4.0/). A imagem é utilizada com atribuição ao autor.
