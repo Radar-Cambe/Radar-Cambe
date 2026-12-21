@@ -19,6 +19,7 @@ ENDPOINTS = {
     "autorias": "materia/autoria/?limit=100",
     "sessoes": "sessao/sessaoplenaria/?limit=100",
     "presencas": "sessao/sessaoplenariapresenca/?limit=100",
+    "parlamentares": "parlamentares/parlamentar/?limit=100",
 }
 YEARS = ("2025", "2026", "2027", "2028")
 MAX_PAGES = 200
@@ -57,7 +58,7 @@ def collect(endpoint):
         payload = request_json(url)
         output.extend(records(payload))
         next_url = payload.get("next") if isinstance(payload, dict) else None
-        url = urljoin(BASE, next_url) if next_url else None
+        url = urljoin(url, next_url) if next_url else None
         time.sleep(0.15)
     return output
 
