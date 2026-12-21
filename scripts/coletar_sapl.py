@@ -20,6 +20,8 @@ ENDPOINTS = {
     "sessoes": "sessao/sessaoplenaria/?page_size=100",
     "presencas": "sessao/sessaoplenariapresenca/?page_size=100",
     "parlamentares": "parlamentares/parlamentar/?page_size=100",
+    "base_autores": "base/autor/?page_size=100",
+    "contenttypes": "contenttypes/contenttype/?page_size=100",
 }
 YEARS = ("2025", "2026", "2027", "2028")
 MAX_PAGES = 200
@@ -88,52 +90,51 @@ def main():
         else:
             snapshot["endpoints"][name] = rows
         print(f"{name}: {len(rows)} registros")
-    # Consulta autorias pela chave estrangeira de cada matéria, evitando
-    # a primeira página histórica da listagem geral.
-    materias = snapshot["endpoints"]["materias"]
-    autorias = []
-    seen = set()
-    for index, materia in enumerate(materias, 1):
-        materia_id = materia.get("id")
-        if materia_id is None:
-            continue
-        query = urlencode({"materia": materia_id, "page_size": 100})
-        try:
-            rows = collect("materia/autoria/?" + query)
-        except Exception as exc:
-            print(f"Aviso: falha ao consultar autorias da matéria {materia_id}: {exc}")
-            continue
-        for autoria in rows:
-            if str(autoria.get("materia")) == str(materia_id):
-                key = autoria.get("id")
-                if key not in seen:
-                    seen.add(key)
-                    autorias.append(autoria)
-        if index % 50 == 0:
-            print(f"Autorias verificadas para {index}/{len(materias)} matérias")
-        time.sleep(0.05)
+    # Autoria usa IDs da tabela base/autor, não IDs diretos de Parlamentar.
+    # Coletamos a tabela de vínculo genérico e os tipos de conteúdo para
+    # resolver autor.object_id apenas quando apontar para Parlamentar.
+    autorias = collect("materia/autoria/?page_size=100")
     snapshot["endpoints"]["autorias"] = autorias
-    print(f"Autorias vinculadas às matérias: {len(autorias)}")
+    print(f"Autorias coletadas: {len(autorias)}")
 
+    base_autores = snapshot["endpoints"].get("base_autores", [])
+    contenttypes = snapshot["endpoints"].get("contenttypes", [])
+    tipos_por_id = {str(x.get("id")): x for x in contenttypes}
     parlamentares = snapshot["endpoints"].get("parlamentares", [])
-    snapshot["endpoints"]["parlamentares_ativos"] = [
-        p for p in parlamentares if p.get("ativo") is True
-    ]
-    ids = {a.get("autor") for a in autorias if isinstance(a.get("autor"), int)}
+    ativos = [p for p in parlamentares if p.get("ativo") is True]
+    snapshot["endpoints"]["parlamentares_ativos"] = ativos
+
+    # Mapeia somente autores genéricos cujo ContentType seja
+    # parlamentares.parlamentar; object_id é então o ID real do parlamentar.
+    autores_parlamentares = {}
+    for autor in base_autores:
+        tipo = tipos_por_id.get(str(autor.get("content_type")))
+        if not tipo:
+            continue
+        if tipo.get("app_label") == "parlamentares" and tipo.get("model") == "parlamentar":
+            autores_parlamentares[str(autor.get("id"))] = {
+                "autor_id": autor.get("id"),
+                "parlamentar_id": autor.get("object_id"),
+                "nome": autor.get("nome"),
+                "content_type": autor.get("content_type"),
+            }
+    snapshot["endpoints"]["autores_parlamentares"] = autores_parlamentares
+
+    ids = {str(x.get("parlamentar_id")) for x in autores_parlamentares.values()}
     detalhes = {}
     for parlamentar_id in sorted(ids):
-        match = next((p for p in parlamentares if str(p.get("id")) == str(parlamentar_id)), None)
+        match = next((p for p in parlamentares if str(p.get("id")) == parlamentar_id), None)
         if match:
-            detalhes[str(parlamentar_id)] = match
+            detalhes[parlamentar_id] = match
         else:
             try:
-                detalhes[str(parlamentar_id)] = request_json(
+                detalhes[parlamentar_id] = request_json(
                     urljoin(BASE, f"parlamentares/parlamentar/{parlamentar_id}/")
                 )
             except Exception as exc:
                 print(f"Aviso: não foi possível obter parlamentar {parlamentar_id}: {exc}")
     snapshot["endpoints"]["parlamentares_por_id"] = detalhes
-
+    print(f"Autores parlamentares resolvidos: {len(autores_parlamentares)}")
     snapshot["counts"] = {
         name: len(rows) for name, rows in snapshot["endpoints"].items()
     }
