@@ -1,6 +1,11 @@
 name: Atualizar dados do SAPL
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/**'
+      - '.github/workflows/atualizar-dados.yml'
   schedule:
     - cron: "0 8 * * *"
   workflow_dispatch:
