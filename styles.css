@@ -38,3 +38,48 @@
 
 /* Votações nominais por parlamentar */
 .votes-section{margin-top:52px;padding-top:32px;border-top:1px solid var(--line)}.votes-section h3{font:700 22px Manrope;color:var(--navy);margin:10px 0}.votes-section>p{font-size:11px;color:var(--muted);line-height:1.6}.vote-groups{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}.vote-item{background:#fff;border:1px solid var(--line);padding:18px}.vote-meta{display:flex;justify-content:space-between;gap:12px;font-size:10px;color:#728177}.vote-meta b{color:#17472e}.vote-item p{font-size:12px;line-height:1.6;color:#33473a;margin:10px 0}.vote-result{display:flex;align-items:center;gap:10px;margin:10px 0}.vote-chip{display:inline-block;padding:6px 10px;background:#edf2ed;color:#17472e;font-size:10px;font-weight:700}.vote-result small{font-size:10px;color:#728177}.vote-item>a{font-size:10px;font-weight:700;color:#23613d}@media(max-width:700px){.vote-groups{grid-template-columns:1fr}}
+
+/* Redesign visual compacto — inspiração editorial do Radar JF */
+:root{--navy:#183d2b;--ink:#26372d;--muted:#718076;--line:#e7ece7;--paper:#fff;--soft:#f6f8f5;--teal:#e8efe9;--orange:#b72d32;--green:#245d3b}
+body{font-family:'DM Sans',Arial,sans-serif;color:var(--ink);background:#fff;font-size:14px}
+.wrap,header{width:min(1120px,calc(100% - 56px))}
+header{height:68px;border-bottom:1px solid var(--line);gap:24px}
+.brand{font-size:16px;letter-spacing:.7px}.brand small{font-size:7px;letter-spacing:1.5px}
+nav{gap:24px;font-size:11px;color:#52645a}nav a{padding:27px 0;position:relative}nav a:hover{color:var(--green)}nav a:hover:after{content:'';position:absolute;left:0;right:0;bottom:17px;height:2px;background:var(--orange)}
+.hero{min-height:0;padding:62px max(calc((100% - 1120px)/2),28px) 20px;background:linear-gradient(90deg,rgba(15,48,31,.94),rgba(18,58,37,.78)),url('https://commons.wikimedia.org/wiki/Special:FilePath/Vista_a%C3%A9rea_do_munic%C3%ADpio_de_Camb%C3%A9..jpg?width=1600') center 48%/cover no-repeat}
+.hero h1{font-size:clamp(34px,4.2vw,50px);line-height:1.12;letter-spacing:-1.8px;max-width:620px;margin:18px 0 12px}
+.hero p{font-size:13px;line-height:1.65;max-width:480px;margin-bottom:20px;color:#d2ddd4}
+.hero .button{padding:12px 15px;font-size:10px}.hero-note{margin-top:36px;padding-top:13px;font-size:8px}
+.eyebrow{font-size:8px;letter-spacing:1.7px}.eyebrow:before{width:14px;margin-right:8px}
+h2,.search h2{font-size:24px;letter-spacing:-.5px;margin:8px 0}
+.sources{padding:48px 0}.sources>p,.about p{font-size:11px;line-height:1.65}
+.search{padding:42px 0;gap:12px 38px}.search h2{font-size:23px}.search p{font-size:11px}.search form{height:48px}.search button{font-size:10px}
+.overview{padding:12px 0 55px}.cards{gap:12px}.card{min-height:185px;padding:20px}.card h3{font-size:22px;margin:8px 0}.card p{font-size:10px}.card b{font-size:9px;padding-top:12px;margin-top:10px}
+.status{padding:42px 0}.status h2{font-size:26px}.status p{font-size:11px}.statusgrid{gap:48px}
+.data-grid{gap:10px;margin-top:16px}.data-card{padding:13px;min-height:88px;gap:6px}.data-card b{font-size:12px}.data-card small{font-size:9px}
+.parliament-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.parliament-card img{aspect-ratio:1/1;object-fit:cover;object-position:center 20%}
+.parliament-info{padding:10px 11px 12px;gap:4px}.parliament-info b{font-size:12px}.parliament-info small{font-size:9px}.person-total{font-size:9px}
+.stats-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:18px 0}
+.stat-card{padding:14px 15px;gap:5px}.stat-card b{font-size:23px}.stat-card span{font-size:10px;line-height:1.4}
+.salary-panel{padding:16px 18px;margin-top:16px}.salary-panel b{font-size:13px}.salary-panel p{font-size:10px;margin:6px 0}.salary-panel a{font-size:10px}
+#materias{padding-top:38px;padding-bottom:38px}.matter-tools{margin:16px 0 10px;gap:10px}.matter-tools label{font-size:9px}.matter-tools input,.matter-tools select{padding:10px;font-size:11px}
+.matter-groups{gap:8px;margin-top:14px}.matter-category summary{padding:13px 15px}.category-name{font-size:11px}.category-count{font-size:9px}.category-items{padding:2px 14px 8px}.matter-item{padding:10px 0}.matter-item-meta{font-size:9px}.matter-item p{font-size:11px;line-height:1.5;margin:6px 0}.matter-item a{font-size:9px}
+.votes-section{margin-top:34px;padding-top:24px}.votes-section h3{font-size:19px}.votes-section>p{font-size:10px}.vote-groups{gap:9px;margin-top:12px}.vote-item{padding:14px}.vote-meta{font-size:9px}.vote-item p{font-size:11px;margin:7px 0}.vote-chip{font-size:9px;padding:5px 8px}.vote-item>a{font-size:9px}
+#sessoes{padding-top:38px;padding-bottom:42px}#session-status{font-size:11px;line-height:1.6;color:var(--muted)}#session-list .data-card{background:var(--soft);border-color:var(--line)}
+.sourcegrid{margin-top:18px}.sourcegrid a{padding:15px 12px 15px 0;font-size:11px}.sourcegrid small{font-size:9px}
+.about{padding:38px 0 46px;gap:18px}.about strong{font-size:28px;padding:9px 13px}.about h2{font-size:19px}
+footer{padding:20px max(calc((100% - 1120px)/2),28px);font-size:10px}footer span{font-size:9px}
+.empty-matters{padding:18px;font-size:10px;background:#fafbf9}
+@media(max-width:900px){.parliament-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.stats-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:700px){
+.wrap,header{width:calc(100% - 32px)}header{height:62px}
+nav{top:62px;padding:16px 20px;gap:14px}nav a{padding:4px 0}nav a:hover:after{display:none}
+.hero{padding:46px 20px 16px;min-height:0}.hero h1{font-size:36px;letter-spacing:-1.2px}.hero p{font-size:12px}.hero-note{margin-top:28px;font-size:7px}
+.sources{padding:36px 0}.search{padding:32px 0}.overview{padding:8px 0 38px}.cards{grid-template-columns:1fr}.card{min-height:150px}
+.status{padding:34px 0}.statusgrid{gap:14px}.status h2{font-size:23px}
+.parliament-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.parliament-card img{aspect-ratio:1/1}.parliament-info{padding:9px}.parliament-info b{font-size:11px}
+.stats-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.stat-card{padding:12px}.stat-card b{font-size:21px}
+.matter-groups,.vote-groups{grid-template-columns:1fr}.matter-tools{flex-direction:row;align-items:end}.matter-tools label{min-width:0}.salary-panel{padding:14px;gap:8px}
+.sourcegrid{grid-template-columns:1fr}.sourcegrid a:nth-child(odd){margin:0}.about{padding:30px 0 36px}footer{padding:18px 16px}footer span{margin-top:7px}
+}
