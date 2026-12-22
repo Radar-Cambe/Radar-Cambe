@@ -1,1 +1,80 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Informações públicas de Cambé em um só lugar."><title>Radar Cambé | Informação pública, mais perto de você</title><link rel="stylesheet" href="styles.css"><script defer src="script.js"></script></head><body><header><a class="brand" href="#">RADAR <b>CAMBÉ</b><small>TRANSPARÊNCIA EM MOVIMENTO</small></a><button id="toggle" aria-label="Abrir menu">☰</button><nav><a href="#inicio">Início</a><a href="legislativo.html">Legislativo</a><a href="#prefeitura">Prefeitura</a><a href="#fontes">Fontes oficiais</a><a href="#sobre">Sobre</a></nav></header><main id="inicio"><section class="hero"><div class="eyebrow">CAMBÉ • PARANÁ • TERRA DO CAFÉ</div><h1>A cidade fica mais clara quando a informação <em>circula.</em></h1><p>Acompanhe decisões, atividades e informações públicas do Legislativo e da Prefeitura de Cambé em um só lugar.</p><a class="button" href="#fontes">Explore as fontes oficiais ↗</a><div class="hero-note">LEGISLATURA 2025—2028　·　ACOMPANHAMENTO CÍVICO INDEPENDENTE</div></section><section class="search wrap"><div><div class="eyebrow dark">ENCONTRE O QUE PROCURA</div><h2>O que você quer acompanhar?</h2><p>Busque por tema, bairro, rua, vereador ou assunto.</p></div><form id="search"><input id="term" placeholder="Ex.: saúde, Jardim Ana Rosa, iluminação..." aria-label="Buscar"><button>Buscar →</button></form><p id="feedback" role="status"></p></section><section class="wrap overview"><div class="eyebrow dark">NAVEGUE PELOS DADOS</div><h2>Acompanhe a gestão pública</h2><span class="note">DADOS EM CONSTRUÇÃO</span><div class="cards"><a class="card darkcard" href="legislativo.html"><small>CÂMARA MUNICIPAL</small><h3>Legislativo</h3><p>Projetos, sessões, votações e atividade parlamentar.</p><b>Explorar Legislativo →</b></a><a class="card cream" href="#prefeitura"><small>PODER EXECUTIVO</small><h3>Prefeitura</h3><p>Orçamento, despesas, contratos e serviços públicos.</p><b>Explorar Prefeitura →</b></a><a class="card pale" href="#fontes"><small>PUBLICAÇÕES OFICIAIS</small><h3>Jornal Oficial</h3><p>Atos, editais e publicações do município.</p><b>Consultar publicações →</b></a></div></section><section class="status" id="legislativo"><div class="wrap statusgrid"><div><div class="eyebrow">TRANSPARÊNCIA COM CONTEXTO</div><h2>Informação confiável começa na fonte.</h2><p>Estamos estruturando a consulta e a organização dos dados públicos da legislatura 2025–2028. Os indicadores serão publicados após coleta e validação.</p></div><div class="statuslist"><p><b>01　Atividade legislativa</b><small>Projetos, sessões e votações — em preparação</small></p><p><b>02　Gestão municipal</b><small>Orçamento e execução — em preparação</small></p><p><b>03　Publicações oficiais</b><small>Atos e documentos — em preparação</small></p></div></div></section><section class="wrap sources" id="prefeitura"><div class="eyebrow dark">CONSULTA DIRETA</div><h2>Fontes oficiais de Cambé</h2><p>Consulte os sistemas públicos de origem. O Radar não substitui os canais oficiais.</p><div class="sourcegrid" id="fontes"><a href="https://sapl.cambe.pr.leg.br/" target="_blank" rel="noopener">SAPL — Câmara Municipal <span>↗</span><small>Matérias, sessões e atividade legislativa</small></a><a href="https://transparencia.cambe.pr.gov.br:8443/portal/camara/index.xhtml" target="_blank" rel="noopener">Transparência da Câmara <span>↗</span><small>Informações administrativas e financeiras</small></a><a href="https://transparencia.cambe.pr.gov.br:8443/portal/index.xhtml" target="_blank" rel="noopener">Transparência da Prefeitura <span>↗</span><small>Receitas, despesas, contratos e orçamento</small></a><a href="https://jornal.cambe.pr.gov.br/" target="_blank" rel="noopener">Jornal Oficial <span>↗</span><small>Atos e publicações municipais</small></a></div></section><section class="wrap about" id="sobre"><strong>R.</strong><div><div class="eyebrow dark">SOBRE O PROJETO</div><h2>Mais contexto. Mais transparência. Mais cidadania.</h2><p>O Radar Cambé é uma iniciativa independente de organização e consulta de informações públicas. Cada dado deverá indicar sua fonte e, quando aplicável, sua data de atualização.</p></div></section></main><footer>RADAR CAMBÉ <span>Informação pública, mais perto de você. · Projeto independente</span></footer></body></html>
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#173d30">
+<meta name="description" content="Acompanhe informações públicas, decisões e atividades de Cambé em um só lugar.">
+<title>Radar Cambé | Informação pública em movimento</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="home.css">
+<script defer src="script.js"></script>
+</head>
+<body class="home-page">
+<header class="home-header">
+  <div class="home-nav wrap">
+    <a class="home-brand" href="#inicio" aria-label="Radar Cambé, início">
+      <span class="brand-mark"><i></i><i></i><i></i></span>
+      <span class="brand-word">RADAR <b>CAMBÉ</b><small>INFORMAÇÃO PÚBLICA EM MOVIMENTO</small></span>
+    </a>
+    <button id="toggle" class="menu-toggle" aria-label="Abrir menu" aria-expanded="false">☰</button>
+    <nav aria-label="Navegação principal">
+      <a href="#explorar">Explorar</a><a href="legislativo.html">Legislativo</a><a href="#prefeitura">Prefeitura</a><a href="#fontes">Fontes oficiais</a><a class="nav-cta" href="#sobre">O projeto <span>↗</span></a>
+    </nav>
+  </div>
+</header>
+<main id="inicio">
+<section class="home-hero">
+  <div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div>
+  <div class="wrap hero-layout">
+    <div class="hero-copy">
+      <div class="home-kicker"><span></span> CAMBÉ · PARANÁ · TERRA DO CAFÉ</div>
+      <h1>Uma cidade mais transparente começa com <em>informação.</em></h1>
+      <p>Decisões, atividades e dados públicos de Cambé organizados para você acompanhar o que acontece na sua cidade.</p>
+      <div class="hero-actions"><a class="home-button primary" href="#explorar">Explore o Radar <b>↗</b></a><a class="text-link" href="#fontes">Acessar fontes oficiais <span>→</span></a></div>
+      <div class="hero-foot"><span class="live-dot"></span> INICIATIVA INDEPENDENTE <i></i> LEGISLATURA 2025—2028</div>
+    </div>
+    <div class="hero-art" aria-label="Identidade visual inspirada no café e nas cores de Cambé">
+      <div class="art-topline"><span>RADAR CAMBÉ</span><span>01 / 03</span></div>
+      <div class="art-sun"></div><div class="coffee-stem"><span class="leaf leaf-a"></span><span class="leaf leaf-b"></span><span class="leaf leaf-c"></span><span class="coffee-berry berry-a"></span><span class="coffee-berry berry-b"></span></div>
+      <div class="art-caption"><b>CAMBÉ</b><span>Raízes locais. Informação aberta.</span></div>
+      <div class="art-side">TRANSPARÊNCIA • PARTICIPAÇÃO • CIDADANIA</div>
+    </div>
+  </div>
+  <div class="hero-bottomline"><div class="wrap"><span>INFORMAÇÃO QUE APROXIMA</span><span>CAMBÉ / PR <b>—</b> 2026</span></div></div>
+</section>
+<section class="home-search wrap" aria-labelledby="search-title">
+  <div><div class="home-kicker dark"><span></span> BUSCA RÁPIDA</div><h2 id="search-title">O que você quer encontrar?</h2><p>Pesquise por tema, bairro, rua ou assunto de interesse público.</p></div>
+  <form id="search"><label class="sr-only" for="term">Digite sua busca</label><div class="search-field"><span>⌕</span><input id="term" placeholder="Ex.: saúde, Jardim Ana Rosa, iluminação..." autocomplete="off"><button aria-label="Buscar">Buscar <b>→</b></button></div><p id="feedback" role="status"></p></form>
+</section>
+<section class="explore-section" id="explorar">
+ <div class="wrap">
+  <div class="section-heading"><div><div class="home-kicker dark"><span></span> NAVEGUE PELOS DADOS</div><h2>Entenda o que acontece<br><em>em Cambé.</em></h2></div><p>Informações públicas reunidas em áreas simples de consultar. Escolha um tema para começar.</p></div>
+  <div class="home-cards">
+   <a class="home-card legislative-card" href="legislativo.html"><div class="card-index">01 / CÂMARA MUNICIPAL</div><div class="card-symbol">§</div><h3>Legislativo</h3><p>Projetos, sessões, votações e atuação dos vereadores.</p><div class="card-bottom"><span>Explorar atividade legislativa</span><b>↗</b></div></a>
+   <a class="home-card executive-card" href="#prefeitura"><div class="card-index">02 / PODER EXECUTIVO</div><div class="card-symbol">⌂</div><h3>Prefeitura</h3><p>Orçamento, despesas, contratos e serviços públicos.</p><div class="card-bottom"><span>Consultar gestão municipal</span><b>↗</b></div></a>
+   <a class="home-card journal-card" href="https://jornal.cambe.pr.gov.br/" target="_blank" rel="noopener"><div class="card-index">03 / PUBLICAÇÕES</div><div class="card-symbol">▤</div><h3>Jornal Oficial</h3><p>Atos, editais e publicações oficiais do município.</p><div class="card-bottom"><span>Abrir publicações</span><b>↗</b></div></a>
+  </div>
+ </div>
+</section>
+<section class="context-section" id="prefeitura">
+ <div class="wrap context-layout"><div><div class="home-kicker light"><span></span> TRANSPARÊNCIA COM CONTEXTO</div><h2>Não basta ter dados.<br><em>É preciso entendê-los.</em></h2><p>O Radar organiza informações públicas e indica suas fontes para facilitar a consulta e ampliar o acesso da população.</p><a class="context-link" href="#fontes">Conheça as fontes consultadas <b>→</b></a></div>
+  <div class="context-points"><div><b>01</b><span><strong>Informação organizada</strong><small>Dados apresentados por tema e área pública.</small></span><i>↗</i></div><div><b>02</b><span><strong>Origem identificada</strong><small>Consulta baseada em sistemas e publicações oficiais.</small></span><i>↗</i></div><div><b>03</b><span><strong>Projeto independente</strong><small>Uma iniciativa de organização e acesso à informação.</small></span><i>↗</i></div></div>
+ </div>
+</section>
+<section class="official-section wrap" id="fontes">
+ <div class="section-heading"><div><div class="home-kicker dark"><span></span> CONSULTA DIRETA</div><h2>Na origem da <em>informação.</em></h2></div><p>Consulte os canais oficiais. O Radar facilita a navegação, mas não substitui os sistemas públicos de origem.</p></div>
+ <div class="official-grid">
+  <a href="https://sapl.cambe.pr.leg.br/" target="_blank" rel="noopener"><span class="official-icon">§</span><span><b>SAPL — Câmara Municipal</b><small>Matérias, sessões e atividade legislativa</small></span><i>↗</i></a>
+  <a href="https://transparencia.cambe.pr.gov.br:8443/portal/camara/index.xhtml" target="_blank" rel="noopener"><span class="official-icon">▥</span><span><b>Transparência da Câmara</b><small>Informações administrativas e financeiras</small></span><i>↗</i></a>
+  <a href="https://transparencia.cambe.pr.gov.br:8443/portal/index.xhtml" target="_blank" rel="noopener"><span class="official-icon">⌂</span><span><b>Transparência da Prefeitura</b><small>Receitas, despesas, contratos e orçamento</small></span><i>↗</i></a>
+  <a href="https://jornal.cambe.pr.gov.br/" target="_blank" rel="noopener"><span class="official-icon">▤</span><span><b>Jornal Oficial</b><small>Atos e publicações municipais</small></span><i>↗</i></a>
+ </div>
+</section>
+<section class="about-section" id="sobre"><div class="wrap about-layout"><div class="about-stamp"><span>RADAR</span><b>CAMBÉ</b><small>PR · BRASIL</small></div><div><div class="home-kicker dark"><span></span> SOBRE O PROJETO</div><h2>Mais contexto.<br><em>Mais transparência.</em></h2><p>O Radar Cambé é uma iniciativa independente de organização e consulta de informações públicas. Cada dado deve indicar sua fonte e, quando aplicável, sua data de atualização.</p><div class="about-tags"><span>Fonte indicada</span><span>Consulta pública</span><span>Projeto independente</span></div></div></div></section>
+</main>
+<footer class="home-footer"><div class="wrap"><a class="footer-brand" href="#inicio">RADAR <b>CAMBÉ</b></a><span>Informação pública, mais perto de você.</span><small>Projeto independente · Cambé, Paraná</small><a href="#inicio">Voltar ao topo ↑</a></div></footer>
+</body></html>
