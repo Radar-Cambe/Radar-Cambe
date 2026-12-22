@@ -83,3 +83,24 @@ nav{top:62px;padding:16px 20px;gap:14px}nav a{padding:4px 0}nav a:hover:after{di
 .matter-groups,.vote-groups{grid-template-columns:1fr}.matter-tools{flex-direction:row;align-items:end}.matter-tools label{min-width:0}.salary-panel{padding:14px;gap:8px}
 .sourcegrid{grid-template-columns:1fr}.sourcegrid a:nth-child(odd){margin:0}.about{padding:30px 0 36px}footer{padding:18px 16px}footer span{margin-top:7px}
 }
+
+/* Painel-resumo de votações — leitura rápida */
+.voting-dashboard{padding:42px 0 38px;border-bottom:1px solid var(--line)}
+.voting-dashboard h2{margin:8px 0 5px}.dashboard-intro{font-size:11px;color:var(--muted);margin:0 0 17px;line-height:1.55}
+.vote-totals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:690px}
+.vote-total{border:1px solid var(--line);padding:14px 16px;display:flex;flex-direction:column;gap:4px;background:#fff}
+.vote-total b{font:800 25px Manrope;color:#245d3b}.vote-total span{font-size:10px;color:var(--muted)}
+.vote-total.no b{color:#a83c3c}.vote-total.abstain b{color:#8a6a2f}
+.vote-breakdown{display:grid;grid-template-columns:1fr 1fr;gap:34px;margin-top:26px}
+.vote-breakdown h3{font:700 14px Manrope;color:var(--navy);margin:0 0 6px}
+.vote-breakdown .small-note{font-size:9px;line-height:1.5;color:var(--muted);margin:0 0 10px}
+.vote-types{border-top:1px solid var(--line)}
+.vote-type{display:flex;justify-content:space-between;gap:14px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);font-size:10px;color:#52645a}
+.vote-type b{font:700 11px Manrope;color:var(--navy)}
+.recent-votes{border-top:1px solid var(--line)}
+.recent-vote{padding:9px 0;border-bottom:1px solid var(--line);display:grid;gap:4px}
+.recent-vote>div{display:flex;justify-content:space-between;gap:12px;align-items:start}
+.recent-vote b{font-size:10px;line-height:1.45;color:var(--ink);font-weight:600}
+.recent-vote time,.recent-vote span,.recent-vote small{font-size:9px;color:var(--muted);white-space:nowrap}
+.recent-vote span{color:var(--green);font-weight:700}.recent-vote small{white-space:normal}
+@media(max-width:700px){.voting-dashboard{padding:32px 0}.vote-breakdown{grid-template-columns:1fr;gap:20px}.vote-totals{gap:7px}.vote-total{padding:11px 10px}.vote-total b{font-size:21px}.vote-total span{font-size:9px}}
