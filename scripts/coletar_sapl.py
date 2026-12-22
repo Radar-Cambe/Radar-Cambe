@@ -19,6 +19,10 @@ ENDPOINTS = {
     "materias": "materia/materialegislativa/?page_size=100",
     "sessoes": "sessao/sessaoplenaria/?page_size=100",
     "presencas": "sessao/sessaoplenariapresenca/?page_size=100",
+    "ordem_dia": "sessao/ordemdia/?page_size=100",
+    "registros_votacao": "sessao/registrovotacao/?page_size=100",
+    "votos_parlamentares": "sessao/votoparlamentar/?page_size=100",
+    "tipos_resultado_votacao": "sessao/tiporesultadovotacao/?page_size=100",
     "parlamentares": "parlamentares/parlamentar/?page_size=100",
     "base_autores": "base/autor/?page_size=100",
     "contenttypes": "contenttypes/contenttype/?page_size=100",
@@ -112,7 +116,7 @@ def main():
     for name, endpoint in ENDPOINTS.items():
         print(f"Coletando {name}: {endpoint}")
         rows = collect(endpoint)
-        if name in ("materias", "sessoes", "presencas"):
+        if name in ("materias", "sessoes", "presencas", "ordem_dia", "registros_votacao", "votos_parlamentares"):
             # Mantém o conjunto completo no snapshot; o filtro temporal é aplicado
             # na camada de apresentação, evitando descartar registros sem data.
             snapshot["endpoints"][name] = rows
