@@ -23,6 +23,14 @@ ENDPOINTS = {
     "registros_votacao": "sessao/registrovotacao/?page_size=100",
     "votos_parlamentares": "sessao/votoparlamentar/?page_size=100",
     "tipos_resultado_votacao": "sessao/tiporesultadovotacao/?page_size=100",
+    "comissoes": "comissoes/comissao/?page_size=100",
+    "composicoes_comissao": "comissoes/composicao/?page_size=100",
+    "participacoes_comissao": "comissoes/participacao/?page_size=100",
+    "cargos_comissao": "comissoes/cargocomissao/?page_size=100",
+    "mesas_diretoras": "parlamentares/mesadiretora/?page_size=100",
+    "composicoes_mesa": "parlamentares/composicaomesa/?page_size=100",
+    "integrantes_mesa": "parlamentares/integrantemesa/?page_size=100",
+    "cargos_mesa": "parlamentares/cargomesa/?page_size=100",
     "parlamentares": "parlamentares/parlamentar/?page_size=100",
     "base_autores": "base/autor/?page_size=100",
     "contenttypes": "contenttypes/contenttype/?page_size=100",
@@ -113,15 +121,17 @@ def main():
         "period": "2025-2028",
         "endpoints": {},
     }
+    optional_endpoints = {"comissoes","composicoes_comissao","participacoes_comissao","cargos_comissao","mesas_diretoras","composicoes_mesa","integrantes_mesa","cargos_mesa"}
     for name, endpoint in ENDPOINTS.items():
         print(f"Coletando {name}: {endpoint}")
-        rows = collect(endpoint)
-        if name in ("materias", "sessoes", "presencas", "ordem_dia", "registros_votacao", "votos_parlamentares"):
-            # Mantém o conjunto completo no snapshot; o filtro temporal é aplicado
-            # na camada de apresentação, evitando descartar registros sem data.
-            snapshot["endpoints"][name] = rows
-        else:
-            snapshot["endpoints"][name] = rows
+        try:
+            rows = collect(endpoint)
+        except Exception as exc:
+            if name not in optional_endpoints:
+                raise
+            print(f"Aviso: endpoint institucional indisponível ({name}): {exc}")
+            rows = []
+        snapshot["endpoints"][name] = rows
         print(f"{name}: {len(rows)} registros")
     # Autoria usa IDs da tabela base/autor, não IDs diretos de Parlamentar.
     # Coletamos a tabela de vínculo genérico e os tipos de conteúdo para
